@@ -1,3 +1,9 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .node import Node
+
 class Edge:
     """Represent an undirected edge for graph theory algorithms
 
@@ -14,14 +20,14 @@ class Edge:
         Represent the value of the edge
     """
 
-    def __init__(self, start, end, value=1):
+    def __init__(self, start:Node, end:Node, value:int = 1) -> None:
         self.start = start
         self.end = end
         self.value = value
         start.add_edge(self)
         end.add_edge(self)
 
-    def get_value(self):
+    def get_value(self) -> int:
         """Get the name of the node
     
         Returns
@@ -32,7 +38,7 @@ class Edge:
 
         return self.value
 
-    def get_other_node(self, current_node):
+    def get_other_node(self, current_node:Node) -> Node:
         """Find the other node
 
         Parameters
@@ -44,9 +50,15 @@ class Edge:
         -------
         Node
             The other Node
+
+        Raises
+        ------
+        ValueError
+            If current_node is neither start nor end of this edge.
         """
 
         if current_node == self.start:
             return self.end
-        else:
+        if current_node == self.end:
             return self.start
+        raise ValueError("The given node is not connected to this edge.")
